@@ -11,19 +11,19 @@
     "models": "node scripts/make-model.mjs"
   },
   "dependencies": {
-    "@deck.gl/core": "9.4.0",
-    "@deck.gl/geo-layers": "9.4.0",
-    "@deck.gl/layers": "9.4.0",
-    "@deck.gl/maplibre": "9.4.0",
-    "@deck.gl/mesh-layers": "9.4.0",
-    "graphql-ws": "^6.4.3",
-    "maplibre-gl": "^6.19.0",
-    "solid-js": "^1.9.20"
+    "@deck.gl/core": "9.4.2",
+    "@deck.gl/geo-layers": "9.4.2",
+    "@deck.gl/layers": "9.4.2",
+    "@deck.gl/maplibre": "9.4.2",
+    "@deck.gl/mesh-layers": "9.4.2",
+    "graphql-ws": "^6.5.0",
+    "maplibre-gl": "^6.23.0",
+    "solid-js": "^1.9.21"
   },
   "devDependencies": {
-    "typescript": "^7.0.2",
-    "vite": "^8.3.8",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
     "vite-plugin-solid": "^2.11.17",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }
