@@ -7,7 +7,7 @@ export function SpeedBar(props: { speed: number; onSpeed: (speed: number) => voi
     <nav class="speed-bar" aria-label="Avspillingsfart">
       <For each={SPEEDS}>
         {(s) => (
-          <button classList={{ on: props.speed === s }} aria-pressed={props.speed === s} onClick={() => props.onSpeed(s)}>
+          <button class={{ on: props.speed === s }} aria-pressed={props.speed === s ? "true" : "false"} onClick={() => props.onSpeed(s)}>
             {s}x
           </button>
         )}
