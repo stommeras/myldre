@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createSignal, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, onSettled, Show } from "solid-js";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { BERGEN, createMap, NORWAY } from "./map/createMap";
 import { attachVehicleLayers } from "./map/vehicleLayers";
@@ -48,11 +48,14 @@ export function App() {
     const id = selected();
     return id ? store.info(id, clock().now()) : null;
   });
-  createEffect(() => {
-    if (selected() && !info()) setSelected(null);
-  });
+  createEffect(
+    () => selected() !== null && !info(),
+    (hidden) => {
+      if (hidden) setSelected(null);
+    },
+  );
 
-  onMount(() => {
+  onSettled(() => {
     map = createMap(container, live ? BERGEN : NORWAY);
     const m = map;
     let detach: (() => void) | undefined;
@@ -74,12 +77,12 @@ export function App() {
         if (p.kind === "playing") start(p.source, p.clock);
       });
     }
-    onCleanup(() => {
+    return () => {
       stopLoad?.();
       stop?.();
       detach?.();
       m.remove();
-    });
+    };
   });
 
   return (
